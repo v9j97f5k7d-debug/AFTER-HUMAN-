@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<title>AFTER HUMAN</title>
+<style>
+:root {
+  --bg:#090d16; --panel:#111927; --panel2:#182336;
+  --line:#28364b; --text:#e8edf5; --muted:#8998ad;
+  --accent:#a98bff; --cyan:#7bd9e8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh; padding-bottom:88px;
+}
+header {
+  padding:calc(env(safe-area-inset-top) + 20px) 20px 16px;
+  background:linear-gradient(150deg,#17243a,#0b101b 75%);
+  border-bottom:1px solid var(--line);
+}
+.brand {font-size:21px;letter-spacing:3px;font-weight:800}
+.sub {font-size:10px;letter-spacing:2px;color:var(--accent);margin-top:5px}
+.datetime {display:flex;justify-content:space-between;align-items:end;margin-top:24px}
+.date {font-size:12px;color:var(--muted);letter-spacing:1px}
+.time {font-size:34px;font-weight:300;letter-spacing:2px}
+.location {font-size:12px;color:var(--cyan);margin-top:8px}
+main {padding:20px 16px;max-width:680px;margin:auto}
+.eyebrow {font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:700}
+h1 {font-size:25px;font-weight:600;margin:9px 0 5px}
+.muted {color:var(--muted);font-size:13px;line-height:1.6}
+.card {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:17px;margin-top:15px;
+}
+.card-title {font-size:13px;color:var(--muted);letter-spacing:1px}
+.scene {font-size:17px;margin-top:9px}
+.person {display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.person:last-child {border:0}
+.avatar {
+  width:43px;height:43px;border-radius:50%;
+  display:grid;place-items:center;background:#28334a;
+  color:var(--accent);font-weight:700;font-size:14px;
+}
+.person-name {font-size:14px;font-weight:600}
+.person-note {font-size:11px;color:var(--muted);margin-top:4px}
+.status {display:inline-block;border:1px solid #514477;color:#c5b4ff;
+  border-radius:20px;padding:5px 9px;font-size:10px;margin-top:12px}
+nav {
+  position:fixed;bottom:0;left:0;right:0;z-index:5;
+  display:grid;grid-template-columns:repeat(6,1fr);
+  background:#101725f5;border-top:1px solid var(--line);
+  padding:10px 3px calc(env(safe-area-inset-bottom) + 9px);
+  backdrop-filter:blur(16px);
+}
+nav button {
+  border:0;background:none;color:var(--muted);
+  font-size:9px;padding:5px 0;display:flex;
+  flex-direction:column;align-items:center;gap:5px;
+}
+nav button span {font-size:19px}
+nav button.active {color:var(--accent)}
+.action {
+  width:100%;background:var(--panel2);color:var(--text);
+  border:1px solid var(--line);border-radius:11px;
+  padding:13px;text-align:left;margin-top:9px;font-size:13px;
+}
+.notice {
+  background:#172438;border:1px solid #344963;
+  border-radius:12px;padding:13px;color:#b8c9dc;
+  font-size:12px;line-height:1.6;margin-top:15px;
+}
+footer {text-align:center;color:#58677d;font-size:9px;letter-spacing:2px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AFTER HUMAN</div>
+  <div class="sub">NEO-TOKYO · LIFE SIMULATION</div>
+  <div class="datetime">
+    <div>
+      <div class="date" id="date">2078.01.04 · MONDAY</div>
+      <div class="location">MINATO MANSION</div>
+    </div>
+    <div class="time" id="time">12:30</div>
+  </div>
+</header>
+
+<main id="screen">
+  <div class="eyebrow">PERSONAL WORLD</div>
+  <h1>Welcome back.</h1>
+  <p class="muted">레이의 세계가 기다리고 있습니다.</p>
+
+  <section class="card">
+    <div class="card-title">CURRENT SCENE</div>
+    <div class="scene">Minato Mansion · Dining Room</div>
+    <p class="muted">레이와 유진은 점심 식사를 마친 상태입니다.</p>
+    <span class="status">SIMULATION PAUSED</span>
+  </section>
+
+  <section class="card">
+    <div class="card-title">PRESENT</div>
+    <div class="person">
+      <div class="avatar">REI</div>
+      <div><div class="person-name">KIRIYA REI</div>
+      <div class="person-note">KIYA · SIGIL</div></div>
+    </div>
+    <div class="person">
+      <div class="avatar">YU</div>
+      <div><div class="person-name">YUJIN VALENTINE</div>
+      <div class="person-note">AFTER RAIN · DAY OFF</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">SYSTEM</div>
+    <p class="muted">BUILD 1.0 · INTERFACE PREVIEW</p>
+    <p class="muted">게임 화면의 기본 구조가 준비되었습니다. 시뮬레이션과 AI 연결은 다음 개발 단계에서 추가됩니다.</p>
+  </section>
+</main>
+
+<footer>AFTER HUMAN · PRIVATE WORLD</footer>
+
+<nav id="nav">
+  <button class="active" data-page="HOME"><span>⌂</span>HOME</button>
+  <button data-page="CHAT"><span>▤</span>CHAT</button>
+  <button data-page="PEOPLE"><span>♙</span>PEOPLE</button>
+  <button data-page="SCHEDULE"><span>▦</span>SCHEDULE</button>
+  <button data-page="FINANCE"><span>◇</span>FINANCE</button>
+  <button data-page="INVENTORY"><span>▣</span>ITEMS</button>
+</nav>
+
+<script>
+const pages = {
+  HOME: `<div class="eyebrow">PERSONAL WORLD</div>
+    <h1>Welcome back.</h1>
+    <p class="muted">레이의 세계가 기다리고 있습니다.</p>
+    <section class="card"><div class="card-title">CURRENT SCENE</div>
+    <div class="scene">Minato Mansion · Dining Room</div>
+    <p class="muted">레이와 유진은 점심 식사를 마친 상태입니다.</p>
+    <span class="status">SIMULATION PAUSED</span></section>
+    <section class="card"><div class="card-title">PRESENT</div>
+    <div class="person"><div class="avatar">REI</div><div><div class="person-name">KIRIYA REI</div><div class="person-note">KIYA · SIGIL</div></div></div>
+    <div class="person"><div class="avatar">YU</div><div><div class="person-name">YUJIN VALENTINE</div><div class="person-note">AFTER RAIN · DAY OFF</div></div></div></section>`,
+  CHAT: `<div class="eyebrow">COMMUNICATION</div><h1>Messages</h1>
+    <p class="muted">인물과의 대화 및 메시지 기록</p>
+    <section class="card"><div class="card-title">CHAT SYSTEM</div>
+    <p class="muted">AI 대화 연결은 아직 준비 중입니다. 기존 이야기의 공식 상태는 변경되지 않습니다.</p></section>`,
+  PEOPLE: `<div class="eyebrow">CHARACTER DATABASE</div><h1>People</h1>
+    <p class="muted">인물 분류와 프로필</p>
+    <section class="card"><div class="card-title">MAIN CAST</div>
+    <div class="person"><div class="avatar">REI</div><div><div class="person-name">KIRIYA REI</div><div class="person-note">PLAYER CHARACTER</div></div></div>
+    <div class="person"><div class="avatar">YU</div><div><div class="person-name">YUJIN VALENTINE</div><div class="person-note">MAIN CAST</div></div></div></section>
+    <section class="card"><div class="card-title">OTHER GROUPS</div><p class="muted">IGA · STAFF · OTHERS</p></section>`,
+  SCHEDULE: `<div class="eyebrow">WORLD CALENDAR</div><h1>Schedule</h1>
+    <p class="muted">2078년 1월 · Neo-Tokyo</p>
+    <section class="card"><div class="card-title">JANUARY 04 · MONDAY</div><div class="scene">Yujin · Day Off</div><p class="muted">현재 확정된 일정만 표시합니다.</p></section>`,
+  FINANCE: `<div class="eyebrow">ACCOUNT MANAGEMENT</div><h1>Finance</h1>
+    <p class="muted">계좌 및 거래 장부</p>
+    <section class="card"><div class="card-title">ACCOUNT DATA</div><p class="muted">정확한 최신 잔액을 불러오기 전까지 금액을 임의로 표시하지 않습니다.</p></section>`,
+  INVENTORY: `<div class="eyebrow">ITEM DATABASE</div><h1>Inventory</h1>
+    <p class="muted">소지품 · 보관품 · 증거 자료</p>
+    <section class="card"><div class="card-title">STORAGE</div><p class="muted">등록된 아이템과 보관 위치를 확인하는 화면입니다.</p></section>`
+};
+const screen = document.getElementById("screen");
+document.getElementById("nav").addEventListener("click", e => {
+  const button = e.target.closest("button[data-page]");
+  if (!button) return;
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  screen.innerHTML = pages[button.dataset.page];
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
